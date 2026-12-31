@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import routes from './routes/index.js';
-import { errorHandler } from './middlewares/error.middleware.js';
+import { errorHandler, notFound } from './middlewares/error.middleware.js';
 
 const app = express();
 
@@ -13,6 +13,7 @@ app.use(express.json());
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
 app.use('/api', routes);
 
+app.use(notFound);
 app.use(errorHandler);
 
 export default app;
